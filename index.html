@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkpoint 1 — Cell Division (Teaching Draft)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🧬</div>
+      <div>
+        <div class="title">Checkpoint 1: Cell Division</div>
+        <div class="subtitle">Teaching-first • Hints-first • Mastery gate</div>
+      </div>
+    </div>
+    <div class="meta" id="launchMeta"></div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="startCard">
+      <h2>Teaching draft (clean build)</h2>
+      <p>This version is built to <b>teach new content</b>, not just test it. Every question starts with a helpful hint, then guides students to the correct answer.</p>
+      <ul class="bullets">
+        <li><b>Hints first:</b> learners see a clue before they answer.</li>
+        <li><b>Guided retries:</b> wrong answers automatically reveal stronger hints.</li>
+        <li><b>Mastery gate:</b> students must answer correctly to proceed.</li>
+        <li><b>Sound:</b> a quick, bright chime plays on correct answers.</li>
+        <li><b>Note:</b> Matching activities are removed for now (we’ll review later).</li>
+      </ul>
+      <button class="primary" id="btnStart">Start Lesson</button>
+      <div class="tiny">If you are testing from a ZIP, extract the folder first for best results.</div>
+    </section>
+
+    <section class="card" id="lessonCard" hidden>
+      <div class="progressRow">
+        <div class="progress" aria-label="Progress"><div class="bar" id="progressBar"></div></div>
+        <div class="streak" title="First-try streak">🔥 <span id="streak">0</span></div>
+      </div>
+
+      <div class="prompt" id="prompt"></div>
+
+      <div class="teachBox" aria-label="Hint panel">
+        <div class="teachTitle">Start with a hint</div>
+        <div class="teachHint" id="hintBox"></div>
+        <div class="teachControls">
+          <button class="ghost" id="btnMoreHint" type="button">More hint</button>
+          <button class="ghost" id="btnExample" type="button">Show example</button>
+          <button class="ghost" id="btnExplain" type="button">Explain</button>
+        </div>
+      </div>
+
+      <div class="content" id="content"></div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+      <div class="controls">
+        <button class="primary" id="btnTry" type="button">Try</button>
+      </div>
+
+      <div class="tiny" id="tinyNote"></div>
+    </section>
+
+    <section class="card" id="endCard" hidden>
+      <h2>✅ Complete!</h2>
+      <p>You finished the teaching checkpoint.</p>
+
+      <div class="scoreGrid">
+        <div class="scoreBox">
+          <div class="label">Checkpoint score (demo)</div>
+          <div class="value" id="scoreValue">—</div>
+          <div class="hint">First-try accuracy − hint penalty</div>
+        </div>
+        <div class="scoreBox">
+          <div class="label">First-try accuracy</div>
+          <div class="value" id="accuracyValue">—</div>
+          <div class="hint">Right on first attempt (per item)</div>
+        </div>
+        <div class="scoreBox">
+          <div class="label">Hints used</div>
+          <div class="value" id="hintsValue">—</div>
+          <div class="hint">More hints = more support</div>
+        </div>
+      </div>
+
+      <details class="details">
+        <summary>Show learning record (demo)</summary>
+        <pre id="recordJson" class="code"></pre>
+      </details>
+
+      <div class="controls">
+        <button class="ghost" id="btnRestart" type="button">Restart</button>
+        <button class="primary" id="btnExport" type="button">Export results JSON</button>
+      </div>
+      <div class="tiny" id="exportNote"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">Teaching prototype • Embed-friendly</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
